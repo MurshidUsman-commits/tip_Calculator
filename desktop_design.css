@@ -1,0 +1,15 @@
+.tip-container {
+    background-color: hsl(185, 41%, 84%);
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;  
+}
+
+.tip-box {
+    display: flex;
+    flex-direction: row;
+    background-color: white;
+}

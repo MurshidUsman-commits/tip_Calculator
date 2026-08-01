@@ -16,7 +16,7 @@
   <body class="tip-container">
     <div><img src="./images/logo.svg" alt="" /></div>
     <div class="tip-box">
-      <div class="bill-action">
+      <div class="left">
         <div>
           <div class="input-box">
             <label for="name"> Bill </label>
@@ -32,34 +32,40 @@
             <button>15%</button>
             <button>25%</button>
             <button>50%</button>
-            <input type="number" placeholder="Custom" />
+            <input type="number" class="custom" placeholder="Custom" />
           </div>
         </div>
         <div>
           <div class="input-box">
-            <label for="name"> Number of people </label>
+            <div class="labels">
+              <label for="name"> Number of people </label>
+              <label class="error"> Can't be zero</label>
+            </div>
+
             <span><img src="./images/icon-person.svg" alt="" /></span>
             <input type="text" placeholder="0" />
           </div>
         </div>
       </div>
-      <div class="amount-action">
-        <div class="row">
-          <div>
-            <div>Tip amount</div>
-            <div>person</div>
+      <div class="right">
+        <div class="amount-enter">
+          <div class="row">
+            <div>
+              <div class="row-txt-1">Tip amount</div>
+              <div class="row-txt-2">/ person</div>
+            </div>
+            <div class="amount-action">$0.00</div>
           </div>
-          <h1>$0.00</h1>
+          <div class="row">
+            <div>
+              <div class="row-txt-1">Tip amount</div>
+              <div class="row-txt-2">/ person</div>
+            </div>
+            <div class="amount-action">$0.00</div>
+          </div>
         </div>
 
-        <div class="row">
-          <div>
-            <div>Tip amount</div>
-            <div>person</div>
-          </div>
-          <h1>$0.00</h1>
-        </div>
-         <button class="reset-btn">Reset</button>
+        <button class="reset-btn">Reset</button>
       </div>
     </div>
   </body>

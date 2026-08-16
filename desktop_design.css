@@ -1,6 +1,7 @@
 body {
   font-size: 0.7rem;
-  font-family:'Space Mono', monospace;
+  font-family: "Space Mono", monospace;
+  margin: 0;
 }
 
 label {
@@ -35,14 +36,28 @@ label {
 .input-box input {
   padding: 0.6rem;
   text-align: right;
-  width: 90%;
-  flex: 1;
-  border: 1px solid blue;
-  outline: none;
+  width: 100%;
+  border: none;
   background-color: hsl(189, 47%, 97%);
   font-size: 1.1rem;
   color: #00474b;
   font-weight: bold;
+  border-radius: 0.5rem;
+}
+
+.input-box input:hover {
+  cursor: pointer;
+}
+
+#people-error{
+  color: red;
+}
+
+input:focus,
+.tips input:focus{
+  border: 1.5px #7da3a6 solid;
+  outline: none;
+  box-shadow: 0 0 4px hsl(187, 56%, 88%);
 }
 
 .input-box span {
@@ -52,28 +67,30 @@ label {
   left: 1.1rem;
 }
 
-.custom{
-    background-color: hsl(189, 47%, 97%);
+.custom {
+  background-color: hsl(189, 47%, 97%);
 }
 
-.custom::placeholder{
-    color: hsl(186, 14%, 43%);
-    font-weight: bold;
+.custom::placeholder {
+  color: hsl(186, 14%, 43%);
+  font-weight: bold;
 }
 
-.left{
+.left {
   width: 72%;
+  padding: 0.7rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.right{
-    display: flex;
-   flex-direction: column;  
+.right {
+  display: flex;
+  flex-direction: column;
   width: 60%;
   font-size: small;
-  padding: 2rem;
+  justify-content: space-around;
+  padding: 1rem 2rem;
   background-color: hsl(183, 100%, 15%);
   border-radius: 1rem;
 }
@@ -84,10 +101,10 @@ label {
   align-items: center;
 }
 
-.amount-enter{
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+.amount-enter {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .reset-btn {
@@ -103,6 +120,15 @@ label {
   width: 100%;
 }
 
+.reset-btn:hover{
+  background-color: #28C2AC;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+}
+
 .tips {
   display: flex;
   flex-wrap: wrap;
@@ -110,8 +136,8 @@ label {
   gap: 10px;
 }
 
-.tips button{
-     background-color: hsl(183, 100%, 15%);
+.tips button {
+  background-color: hsl(183, 100%, 15%);
 }
 
 .tips button,
@@ -123,43 +149,85 @@ label {
   font-weight: bold;
   font-size: 1.2rem;
   border: none;
-
+  border-radius: 0.3rem;
 }
 
 .tips input {
   width: 1rem;
 }
 
-.left div{
-    line-height: 2rem;
+.left div {
+  line-height: 2rem;
 }
 
-.tips button :hover,
+.tips button:hover,
+.tips input:hover {
+  background-color: #28C2AC;
+  cursor: pointer;
+}
+
+
+
 .tips input:hover{
-    background-color: hsl(184, 14%, 56%);
+  background-color: rgba(186, 185, 185, 0.708);
 }
 
-.labels{
-    display: flex;
-    justify-content: space-between;
+.labels {
+  display: flex;
+  justify-content: space-between;
 }
 
-.row-txt-1{
-    color: hsl(0, 100%, 100%);
-    font-size: 0.9rem;
-    font-weight: bold;
+.row-txt-1 {
+  color: hsl(0, 100%, 100%);
+  font-size: 0.9rem;
+  font-weight: bold;
 }
 
-.row-txt-2{
-    color: hsl(184, 14%, 56%);
-    font-size: 0.8rem;
-    font-weight: bold;
+.row-txt-2 {
+  color: hsl(184, 14%, 56%);
+  font-size: 0.8rem;
+  font-weight: bold;
 }
 
+.amount-action {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #21c5b0;
+}
 
+* {
+  box-sizing: border-box;
+}
 
-.amount-action{
-    font-size: 2rem;
-    font-weight: bold;
-    color: #21C5B0;
+@media (max-width: 600px) {
+  .tip-container {
+    height: auto;
+    padding: 2rem 0 0 0;
+  }
+
+  .tip-box {
+    width: 100%;
+    flex-direction: column;
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+
+  .left,
+  .right {
+    width: 100%;
+    padding: 0.7rem;
+  }
+
+  .right {
+    padding: 1.5rem;
+    gap: 2.5rem;
+  }
+
+  .tips button,
+  .tips input {
+    flex-basis: 47%;
+  }
+
+  .input-box input {
+    width: 100%;
+  }
 }

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./desktop_design.css" />
+    <script src="./script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,29 +22,28 @@
           <div class="input-box">
             <label for="name"> Bill </label>
             <span><img src="./images/icon-dollar.svg" alt="" /></span>
-            <input type="text" placeholder="$" />
+            <input type="text" placeholder="0" id="input-bill" />
           </div>
         </div>
         <div>
           <label for="name"> select Tips % </label>
           <div class="tips">
-            <button>5%</button>
-            <button>10%</button>
-            <button>15%</button>
-            <button>25%</button>
-            <button>50%</button>
+            <button data-tip="5">5%</button>
+            <button data-tip="10">10%</button>
+            <button data-tip="15">15%</button>
+            <button data-tip="25">25%</button>
+            <button data-tip="50">50%</button>
             <input type="number" class="custom" placeholder="Custom" />
           </div>
         </div>
         <div>
-          <div class="input-box">
+          <div class="input-box" id="people_validation">
             <div class="labels">
               <label for="name"> Number of people </label>
-              <label class="error"> Can't be zero</label>
+              <label id="people-error"> Can't be zero</label>
             </div>
-
             <span><img src="./images/icon-person.svg" alt="" /></span>
-            <input type="text" placeholder="0" />
+            <input type="text" placeholder="0" id="people-input" />
           </div>
         </div>
       </div>
@@ -54,18 +54,18 @@
               <div class="row-txt-1">Tip amount</div>
               <div class="row-txt-2">/ person</div>
             </div>
-            <div class="amount-action">$0.00</div>
+            <div class="amount-action" id="tip-amount">$0.00</div>
           </div>
           <div class="row">
             <div>
               <div class="row-txt-1">Tip amount</div>
               <div class="row-txt-2">/ person</div>
             </div>
-            <div class="amount-action">$0.00</div>
+            <div class="amount-action" id="total-amount">$0.00</div>
           </div>
         </div>
 
-        <button class="reset-btn">Reset</button>
+        <div><button class="reset-btn" id="reset">Reset</button></div>
       </div>
     </div>
   </body>

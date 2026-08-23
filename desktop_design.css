@@ -141,7 +141,7 @@ input:focus,
 }
 
 .tips button.active {
-  background-color: skyblue;
+  background-color: #28C2AC;
 }
 
 .tips button,

@@ -56,6 +56,9 @@ tip_percentage_set.forEach((btn) => {
 
 custom_percentage.addEventListener("input", () => {
   tip_percentage = parseFloat(custom_percentage.value) || 0;
+  tip_percentage_set.forEach((item) => {
+    item.classList.remove("active");
+  });
   calculation();
 });
 

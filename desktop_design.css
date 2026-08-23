@@ -140,6 +140,10 @@ input:focus,
   background-color: hsl(183, 100%, 15%);
 }
 
+.tips button.active {
+  background-color: skyblue;
+}
+
 .tips button,
 .tips input {
   flex-basis: 29%;

@@ -42,6 +42,12 @@ function calculation() {
 }
 tip_percentage_set.forEach((btn) => {
   btn.addEventListener("click", () => {
+    tip_percentage_set.forEach((item) => {
+      item.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+
     tip_percentage = parseFloat(btn.dataset.tip);
     custom_percentage.value = "";
     calculation();
@@ -68,4 +74,7 @@ reset.addEventListener("click", () => {
   total_amt.textContent = "$0.00";
   people_error.style.visibility = "hidden";
   people_input.style.border = "none";
+  tip_percentage_set.forEach((item) => {
+    item.classList.remove("active");
+  });
 });

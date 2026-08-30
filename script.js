@@ -1,83 +1,124 @@
 console.log("is this work");
 
-const input_bill = document.getElementById("input-bill");
-const tip_percentage_set = document.querySelectorAll(".tips button");
-const custom_percentage = document.querySelector(".custom");
-const people_input = document.getElementById("people-input");
-const tip_amt = document.getElementById("tip-amount");
-const total_amt = document.getElementById("total-amount");
-const reset = document.getElementById("reset");
-const people_error = document.getElementById("people-error");
-const people_validation = document.getElementById("people_validation");
+const billCountInput = document.getElementById("bill-input");
+const tipOptions = document.getElementById("tip-options");
+const customTipInput = document.querySelector(".custom-tip-input");
+const peopleCountInput = document.getElementById("people-count-input");
+const tipPerPerson = document.getElementById("tip-per-person");
+const totalPerPerson = document.getElementById("total-per-person");
+const resetButton = document.getElementById("reset-button");
+const peopleErrorMessage = document.getElementById("people-error-message");
+const peopleValidation = document.getElementById("people-validation");
+const billErrorMessage = document.getElementById("bill-error-message");
 
-let tip_percentage = 0;
+let tipPercentage = 0;
 
-people_error.style.visibility = "hidden";
+peopleErrorMessage.style.visibility = "hidden";
+billErrorMessage.style.visibility = "hidden";
+
+let tipValues = [5, 10, 15, 25, 50];
+
+for (let i = 0; i < tipValues.length; i++) {
+  const tipButton = document.createElement("button");
+  tipButton.textContent = `${tipValues[i]}%`;
+  tipButton.setAttribute("data-tip", tipValues[i]);
+  tipOptions.appendChild(tipButton);
+}
+
+tipOptions.appendChild(customTipInput);
+
+const tipPercentageButtons = document.querySelectorAll(".tip-options button");
+
+function validateTheInputs(bill, people) {
+  if (people === "" || bill === "") {
+    peopleErrorMessage.style.visibility = "hidden";
+    // peopleCountInput.style.border = "1px #7da3a6 solid"; 
+    
+    // billErrorMessage.style.visibility = "hidden";
+    tipPerPerson.textContent = "$0.00";
+    totalPerPerson.textContent = "$0.00";
+  }
+
+  if (people === "" || bill === "") {
+    billErrorMessage.style.visibility = "hidden";
+    // billInput.style.border = "1px #7da3a6 solid";
+    
+    // billErrorMessage.style.visibility = "hidden";
+    tipPerPerson.textContent = "$0.00";
+    totalPerPerson.textContent = "$0.00";
+  }
+
+   if ((peopleCountInput.value <= 0 && peopleCountInput.value !== "")  ) {
+    peopleErrorMessage.style.visibility = "visible";
+    // billErrorMessage.style.visibility = "visible";
+    peopleCountInput.style.border = "1px red solid";
+  }
+
+
+  if ((billCountInput.value <= 0 && billCountInput.value !== "")  ) {
+    billErrorMessage.style.visibility = "visible";
+    // billErrorMessage.style.visibility = "visible";
+    billCountInput.style.border = "1px red solid";
+  }
+
+}
 
 function calculation() {
-  bill = parseFloat(input_bill.value) || "";
-  people = parseFloat(people_input.value) || "";
+  bill = parseFloat(billCountInput.value) || "";
+  people = parseInt(peopleCountInput.value) || "";
   console.log(people);
-  if (people === "" || bill === "") {
-    people_error.style.visibility = "hidden";
-    people_input.style.border = "1px #7da3a6 solid";
-    tip_amt.textContent = "$0.00";
-    total_amt.textContent = "$0.00";
-  }
-
-  if (people_input.value <= 0 && people_input.value !== "") {
-    people_error.style.visibility = "visible";
-    people_input.style.border = "1px red solid";
-  }
+  validateTheInputs(bill, people);
 
   if (people > 0 && bill > 0) {
-    let tip_per_person = (bill * (tip_percentage / 100)) / people;
-    let amt_per_person = bill / people + tip_per_person;
-    // people_error.style.visibility = "hidden";
-
-    tip_amt.textContent = `$${tip_per_person.toFixed(2)}`;
-    total_amt.textContent = `$${amt_per_person.toFixed(2)}`;
+    let tipAmountPerPerson = (bill * (tipPercentage / 100)) / people;
+    let totalAmountPerPerson = bill / people + tipAmountPerPerson;
+    tipPerPerson.textContent = `$${tipAmountPerPerson.toFixed(2)}`;
+    totalPerPerson.textContent = `$${totalAmountPerPerson.toFixed(2)}`;
     return;
   }
 }
-tip_percentage_set.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    tip_percentage_set.forEach((item) => {
+
+tipPercentageButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    tipPercentageButtons.forEach((item) => {
       item.classList.remove("active");
     });
 
-    btn.classList.add("active");
-
-    tip_percentage = parseFloat(btn.dataset.tip);
-    custom_percentage.value = "";
+    button.classList.add("active");
+    tipPercentage = parseFloat(button.dataset.tip);
+    customTipInput.value = "";
     calculation();
   });
 });
 
-custom_percentage.addEventListener("input", () => {
-  tip_percentage = parseFloat(custom_percentage.value) || 0;
-  tip_percentage_set.forEach((item) => {
-    item.classList.remove("active");
+customTipInput.addEventListener("input", () => {
+  tipPercentage = parseFloat(customTipInput.value) || 0;
+
+  tipPercentageButtons.forEach((button) => {
+    button.classList.remove("active");
   });
+
   calculation();
 });
 
-input_bill.addEventListener("input", calculation);
-people_input.addEventListener("input", () => {
-  console.log(people_input.value);
+billCountInput.addEventListener("input", calculation);
+
+peopleCountInput.addEventListener("input", () => {
+  console.log(peopleCountInput.value);
   calculation();
 });
 
-reset.addEventListener("click", () => {
-  input_bill.value = "";
-  people_input.value = "";
-  custom_percentage.value = "";
-  tip_percentage = 0;
-  tip_amt.textContent = "$0.00";
-  total_amt.textContent = "$0.00";
-  people_error.style.visibility = "hidden";
-  people_input.style.border = "none";
-  tip_percentage_set.forEach((item) => {
-    item.classList.remove("active");
+resetButton.addEventListener("click", () => {
+  billCountInput.value = "";
+  peopleCountInput.value = "";
+  customTipInput.value = "";
+  tipPercentage = 0;
+  tipPerPerson.textContent = "$0.00";
+  totalPerPerson.textContent = "$0.00";
+  peopleErrorMessage.style.visibility = "hidden";
+  peopleCountInput.style.border = "none";
+
+  tipPercentageButtons.forEach((button) => {
+    button.classList.remove("active");
   });
 });

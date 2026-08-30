@@ -14,58 +14,72 @@
     <title>Tip Calculator</title>
   </head>
 
-  <body class="tip-container">
+  <body class="tip-calculator">
     <div><img src="./images/logo.svg" alt="" /></div>
-    <div class="tip-box">
-      <div class="left">
+
+    <div class="calculator-card">
+      <div class="calculator-input-section">
         <div>
-          <div class="input-box">
-            <label for="name"> Bill </label>
+          <div class="input-field">
+            <div class="input-labels">
+              <label for="bill-input">Bill</label>
+              <label id="bill-error-message">Can't be zero</label>
+            </div>
+            <!-- <label id="bill-error-message">Can't be zero</label> -->
             <span><img src="./images/icon-dollar.svg" alt="" /></span>
-            <input type="number" placeholder="0" id="input-bill" />
-          </div>
-        </div>
-        <div>
-          <label for="name"> Select Tips % </label>
-          <div class="tips">
-            <button data-tip="5">5%</button>
-            <button data-tip="10">10%</button>
-            <button data-tip="15">15%</button>
-            <button data-tip="25">25%</button>
-            <button data-tip="50">50%</button>
-            <input type="number" class="custom" placeholder="Custom" />
-          </div>
-        </div>
-        <div>
-          <div class="input-box" id="people_validation">
-            <div class="labels">
-              <label for="name"> Number of people </label>
-              <label id="people-error"> Can't be zero</label>
-            </div>
-            <span><img src="./images/icon-person.svg" alt="" /></span>
-            <input type="number" placeholder="0" id="people-input" />
-          </div>
-        </div>
-      </div>
-      <div class="right">
-        <div class="amount-enter">
-          <div class="row">
-            <div>
-              <div class="row-txt-1">Tip amount</div>
-              <div class="row-txt-2">/ person</div>
-            </div>
-            <div class="amount-action" id="tip-amount">$0.00</div>
-          </div>
-          <div class="row">
-            <div>
-              <div class="row-txt-1">Tip amount</div>
-              <div class="row-txt-2">/ person</div>
-            </div>
-            <div class="amount-action" id="total-amount">$0.00</div>
+            <input type="number" placeholder="0" id="bill-input" step="5" min="1"/>
           </div>
         </div>
 
-        <div><button class="reset-btn" id="reset">Reset</button></div>
+        <div>
+          <label>Select Tips %</label>
+          <div id="tip-options" class="tip-options">
+            <!-- <button data-tip="5">5%</button>
+            <button data-tip="10">10%</button>
+            <button data-tip="15">15%</button>
+            <button data-tip="25">25%</button>
+            <button data-tip="50">50%</button>  -->
+            <input
+              type="number"
+              class="custom-tip-input"
+              placeholder="Custom"
+              min="1" max="100"
+            />
+          </div>
+        </div>
+
+        <div>
+          <div class="input-field" id="people-validation">
+            <div class="input-labels">
+              <label for="people-count-input">Number of People</label>
+              <label id="people-error-message">Can't be zero</label>
+            </div>
+            <span><img src="./images/icon-person.svg" alt="" /></span>
+            <input type="number" placeholder="0" id="people-count-input" min="1"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="calculator-result-section">
+        <div class="calculation-results">
+          <div class="result-row">
+            <div>
+              <div class="result-label">Tip amount</div>
+              <div class="result-per-person">/ person</div>
+            </div>
+            <div class="result-value" id="tip-per-person">$0.00</div>
+          </div>
+
+          <div class="result-row">
+            <div>
+              <div class="result-label">Total amount</div>
+              <div class="result-per-person">/ person</div>
+            </div>
+            <div class="result-value" id="total-per-person">$0.00</div>
+          </div>
+        </div>
+
+        <div><button class="reset-button" id="reset-button">RESET</button></div>
       </div>
     </div>
   </body>

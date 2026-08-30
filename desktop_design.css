@@ -1,6 +1,12 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-size: 0.7rem;
   font-family: "Space Mono", monospace;
+  font-weight: 800;
+  color: rgb(97, 97, 97);
   margin: 0;
 }
 
@@ -8,7 +14,7 @@ label {
   display: block;
 }
 
-.tip-container {
+.tip-calculator {
   background-color: hsl(185, 41%, 84%);
   display: flex;
   flex-direction: column;
@@ -18,7 +24,7 @@ label {
   height: 100vh;
 }
 
-.tip-box {
+.calculator-card {
   display: flex;
   flex-direction: row;
   background-color: white;
@@ -29,11 +35,23 @@ label {
   gap: 1.5rem;
 }
 
-.input-box {
+.calculator-input-section {
+  width: 72%;
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.calculator-input-section div {
+  line-height: 2rem;
+}
+
+.input-field {
   position: relative;
 }
 
-.input-box input {
+.input-field input {
   padding: 0.6rem;
   text-align: right;
   width: 100%;
@@ -45,107 +63,36 @@ label {
   border-radius: 0.5rem;
 }
 
-.input-box input:hover {
+.input-field input:hover {
   cursor: pointer;
 }
 
-#people-error{
-  color: red;
-}
-
-input:focus,
-.tips input:focus{
-  border: 1.5px #7da3a6 solid;
-  outline: none;
-  box-shadow: 0 0 4px hsl(187, 56%, 88%);
-}
-
-.input-box span {
+.input-field span {
   position: absolute;
-  top: 0.2rem;
   top: 2.4rem;
   left: 1.1rem;
 }
 
-.custom {
-  background-color: hsl(189, 47%, 97%);
+input:focus,
+.tip-options input:focus {
+  border: 1.8px #1aaa94 solid;
+  outline: none;
+  box-shadow: 0 0 4px hsl(187, 56%, 88%);
 }
 
-.custom::placeholder {
-  color: hsl(186, 14%, 43%);
-  font-weight: bold;
-}
-
-.left {
-  width: 72%;
-  padding: 0.7rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.right {
-  display: flex;
-  flex-direction: column;
-  width: 60%;
-  font-size: small;
-  justify-content: space-around;
-  padding: 1rem 2rem;
-  background-color: hsl(183, 100%, 15%);
-  border-radius: 1rem;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.amount-enter {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.reset-btn {
-  margin-top: auto;
-  height: 50px;
-  border: none;
-  border-radius: 0.3rem;
-  color: hsl(186, 14%, 43%);
-  background-color: #2dceb9;
-  font-size: 20px;
-  font-weight: bold;
-  cursor: pointer;
-  width: 100%;
-}
-
-.reset-btn:hover{
-  background-color: #28C2AC;
-  cursor: pointer;
-}
-
-.error {
+#bill-error-message{
   color: red;
 }
 
-.tips {
+.tip-options {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
   gap: 10px;
 }
 
-.tips button {
-  background-color: hsl(183, 100%, 15%);
-}
-
-.tips button.active {
-  background-color: #28C2AC;
-}
-
-.tips button,
-.tips input {
+.tip-options button,
+.tip-options input {
   flex-basis: 29%;
   text-align: center;
   padding: 0.5rem 0;
@@ -156,82 +103,137 @@ input:focus,
   border-radius: 0.3rem;
 }
 
-.tips input {
+.tip-options input{
+  color: #00474b;
+}
+
+.tip-options button {
+  background-color: hsl(183, 100%, 15%);
+}
+
+.tip-options button.active {
+  background-color: #28c2ac;
+}
+
+.tip-options input {
   width: 1rem;
+  background-color: hsl(189, 47%, 97%);
 }
 
-.left div {
-  line-height: 2rem;
-}
-
-.tips button:hover,
-.tips input:hover {
-  background-color: #28C2AC;
+.tip-options input:hover {
+  /* background-color: rgba(186, 185, 185, 0.708); */
   cursor: pointer;
 }
 
-
-
-.tips input:hover{
-  background-color: rgba(186, 185, 185, 0.708);
+.tip-options button:hover {
+  background-color: #39ddc7;
+  cursor: pointer;
 }
 
-.labels {
+.custom-tip-input::placeholder {
+  color: hsl(186, 14%, 43%);
+  font-weight: bold;
+}
+
+.input-labels {
   display: flex;
   justify-content: space-between;
 }
 
-.row-txt-1 {
+#people-error-message {
+  color: red;
+}
+
+.calculator-result-section {
+  display: flex;
+  flex-direction: column;
+  width: 60%;
+  font-size: small;
+  justify-content: space-around;
+  padding: 1rem 2rem;
+  background-color: hsl(183, 100%, 15%);
+  border-radius: 1rem;
+}
+
+.calculation-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-label {
   color: hsl(0, 100%, 100%);
   font-size: 0.9rem;
   font-weight: bold;
 }
 
-.row-txt-2 {
+.result-per-person {
   color: hsl(184, 14%, 56%);
   font-size: 0.8rem;
   font-weight: bold;
 }
 
-.amount-action {
+.result-value {
   font-size: 2rem;
   font-weight: bold;
   color: #21c5b0;
 }
 
-* {
-  box-sizing: border-box;
+.reset-button {
+  margin-top: auto;
+  height: 50px;
+  border: none;
+  border-radius: 0.3rem;
+    background-color: #6cc4b8;
+  color: hsl(190, 14%, 31%);
+
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+
+.reset-button:hover {
+  /* color: hsl(186, 14%, 43%); */
+  background-color: #39ddc7;
+  cursor: pointer;
 }
 
 @media (max-width: 600px) {
-  .tip-container {
+  .tip-calculator {
     height: auto;
     padding: 2rem 0 0 0;
   }
 
-  .tip-box {
+  .calculator-card {
     width: 100%;
     flex-direction: column;
     border-radius: 1.5rem 1.5rem 0 0;
   }
 
-  .left,
-  .right {
+  .calculator-input-section,
+  .calculator-result-section {
     width: 100%;
     padding: 0.7rem;
   }
 
-  .right {
+  .calculator-result-section {
     padding: 1.5rem;
     gap: 2.5rem;
   }
 
-  .tips button,
-  .tips input {
+  .tip-options button,
+  .tip-options input {
     flex-basis: 47%;
   }
 
-  .input-box input {
+  .input-field input {
     width: 100%;
   }
 }

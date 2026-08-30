@@ -1,83 +1,100 @@
 console.log("is this work");
 
-const input_bill = document.getElementById("input-bill");
-const tip_percentage_set = document.querySelectorAll(".tips button");
-const custom_percentage = document.querySelector(".custom");
-const people_input = document.getElementById("people-input");
-const tip_amt = document.getElementById("tip-amount");
-const total_amt = document.getElementById("total-amount");
-const reset = document.getElementById("reset");
+const billInputEl = document.getElementById("input-bill");
+const tipsPercentageBtnEls = document.querySelectorAll(
+  ".tips-percentage button",
+);
+const defaultPercentBtnEl = document.getElementById("default-tips-percentage");
+const customPercentInpEl = document.getElementById("custom-percentage");
+const peopleInputEl = document.getElementById("people-input");
+
+const tipAmtDispEl = document.getElementById("tip-amount");
+const totalAmtDispEl = document.getElementById("total-amount");
+const resetBtnEl = document.getElementById("reset");
+
 const people_error = document.getElementById("people-error");
 const people_validation = document.getElementById("people_validation");
 
-let tip_percentage = 0;
+const DEFAULT_INPUTS_VALIDITY = true;
+const DEFAULT_BILL_AMT = 100;
+const DEFAULT_TIP_PERCENT = 15;
+const DEFAULT_PEOPLE_COUNT = 1;
+const DEFAULT_TIP_AMT = 15;
+const DEFAULT_TOTAL_AMT = 15;
 
-people_error.style.visibility = "hidden";
+let isAllInputsValid = true;
+let billAmt = 100;
+let tipPercentage = 15;
+let peopleCount = 1;
+let tipAmt = 15;
+let totalAmt = 15;
 
-function calculation() {
-  bill = parseFloat(input_bill.value) || "";
-  people = parseFloat(people_input.value) || "";
-  console.log(people);
-  if (people === "" || bill === "") {
-    people_error.style.visibility = "hidden";
-    people_input.style.border = "1px #7da3a6 solid";
-    tip_amt.textContent = "$0.00";
-    total_amt.textContent = "$0.00";
-  }
-
-  if (people_input.value <= 0 && people_input.value !== "") {
-    people_error.style.visibility = "visible";
-    people_input.style.border = "1px red solid";
-  }
-
-  if (people > 0 && bill > 0) {
-    let tip_per_person = (bill * (tip_percentage / 100)) / people;
-    let amt_per_person = bill / people + tip_per_person;
-    // people_error.style.visibility = "hidden";
-
-    tip_amt.textContent = `$${tip_per_person.toFixed(2)}`;
-    total_amt.textContent = `$${amt_per_person.toFixed(2)}`;
-    return;
-  }
+function calculate() {
+  tipAmt = (tipPercentage / 100) * billAmt;
+  totalAmt = tipAmt / peopleCount;
 }
-tip_percentage_set.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    tip_percentage_set.forEach((item) => {
-      item.classList.remove("active");
-    });
 
-    btn.classList.add("active");
+function display() {
+  tipAmtDispEl.innerText = tipAmt;
+  totalAmtDispEl.innerText = totalAmt;
+}
 
-    tip_percentage = parseFloat(btn.dataset.tip);
-    custom_percentage.value = "";
-    calculation();
-  });
+function calculateAndDisplayResult() {
+  if (!isAllInputsValid) return;
+  calculate();
+  display();
+}
+
+// attach event handlers
+
+billInputEl.addEventListener("change", () => {
+  const value = billInputEl.value;
+  if (value >= 1) {
+    billInputEl.style.border = "1px solid blue";
+  } else {
+    isAllInputsValid = false;
+    billInputEl.style.border = "1px solid red";
+  }
+  billAmt = value;
+  calculateAndDisplayResult();
 });
 
-custom_percentage.addEventListener("input", () => {
-  tip_percentage = parseFloat(custom_percentage.value) || 0;
-  tip_percentage_set.forEach((item) => {
-    item.classList.remove("active");
-  });
-  calculation();
+peopleInputEl.addEventListener("change", () => {
+  const value = peopleInputEl.value;
+  if (value >= 1) {
+    peopleInputEl.style.border = "1px solid blue";
+  } else {
+    isAllInputsValid = false;
+    peopleInputEl.style.border = "1px solid red";
+  }
+  peopleCount = value;
+  calculateAndDisplayResult();
 });
 
-input_bill.addEventListener("input", calculation);
-people_input.addEventListener("input", () => {
-  console.log(people_input.value);
-  calculation();
+customPercentInpEl.addEventListener("change", () => {
+  const value = customPercentInpEl.value;
+  if (value >= 1 && value <= 100) {
+    customPercentInpEl.style.border = "1px solid blue";
+  } else {
+    isAllInputsValid = false;
+    customPercentInpEl.style.border = "1px solid red";
+  }
+  peopleCount = value;
+  calculateAndDisplayResult();
 });
 
-reset.addEventListener("click", () => {
-  input_bill.value = "";
-  people_input.value = "";
-  custom_percentage.value = "";
-  tip_percentage = 0;
-  tip_amt.textContent = "$0.00";
-  total_amt.textContent = "$0.00";
-  people_error.style.visibility = "hidden";
-  people_input.style.border = "none";
-  tip_percentage_set.forEach((item) => {
-    item.classList.remove("active");
-  });
+resetBtnEl.addEventListener("click", () => {
+  isAllInputsValid = DEFAULT_INPUTS_VALIDITY;
+  billAmt = DEFAULT_BILL_AMT;
+  tipPercentage = DEFAULT_TIP_PERCENT;
+  peopleCount = DEFAULT_PEOPLE_COUNT;
+  tipAmt = DEFAULT_TIP_AMT;
+  totalAmt = DEFAULT_TOTAL_AMT;
+
+  billInputEl.value = DEFAULT_BILL_AMT;
+  customPercentInpEl.value = 8;
+  peopleInputEl.value = DEFAULT_PEOPLE_COUNT;
+
+  tipAmtDispEl.innerText = DEFAULT_TIP_AMT;
+  totalAmtDispEl.innerText = DEFAULT_TOTAL_AMT;
 });

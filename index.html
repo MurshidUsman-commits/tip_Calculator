@@ -22,18 +22,18 @@
           <div class="input-box">
             <label for="name"> Bill </label>
             <span><img src="./images/icon-dollar.svg" alt="" /></span>
-            <input type="number" placeholder="0" id="input-bill" />
+            <input type="number" step="5" placeholder="0" id="input-bill" />
           </div>
         </div>
         <div>
           <label for="name"> Select Tips % </label>
-          <div class="tips">
-            <button data-tip="5">5%</button>
-            <button data-tip="10">10%</button>
-            <button data-tip="15">15%</button>
-            <button data-tip="25">25%</button>
-            <button data-tip="50">50%</button>
-            <input type="number" class="custom" placeholder="Custom" />
+          <div class="tips-percentage">
+            <button id="default-tips-percentage" data-percentage="5">5%</button>
+            <button data-percentage="10">10%</button>
+            <button data-percentage="15">15%</button>
+            <button data-percentage="25">25%</button>
+            <button data-percentage="50">50%</button>
+            <input type="number" id="custom-percentage" placeholder="Custom" />
           </div>
         </div>
         <div>
@@ -43,7 +43,7 @@
               <label id="people-error"> Can't be zero</label>
             </div>
             <span><img src="./images/icon-person.svg" alt="" /></span>
-            <input type="number" placeholder="0" id="people-input" />
+            <input min="1" type="number" placeholder="0" id="people-input" />
           </div>
         </div>
       </div>

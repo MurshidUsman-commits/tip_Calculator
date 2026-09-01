@@ -73,6 +73,12 @@ label {
   left: 1.1rem;
 }
 
+
+.input-field input.error {
+  border: 1px solid red;
+}
+
+
 input:focus,
 .tip-options input:focus {
   border: 1.8px #1aaa94 solid;

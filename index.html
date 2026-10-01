@@ -1,44 +1,86 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./desktop_design.css" />
+    <script src="./script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Tip Calculator</title>
+  </head>
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Tip calculator app</title>
+  <body class="tip-calculator">
+    <div><img src="./images/logo.svg" alt="" /></div>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <div class="calculator-card">
+      <div class="calculator-input-section">
+        <div>
+          <div class="input-field">
+            <div class="input-labels">
+              <label for="bill-input">Bill</label>
+              <label id="bill-error-message">Can't be zero</label>
+            </div>
+            <!-- <label id="bill-error-message">Can't be zero</label> -->
+            <span><img src="./images/icon-dollar.svg" alt="" /></span>
+            <input type="number" placeholder="0" id="bill-input" step="5" min="1"/>
+          </div>
+        </div>
 
-  Bill
+        <div id="tip-box">
+          <label>Select Tips %</label>
+          <div id="tip-options" class="tip-options">
+            <!-- <button data-tip="5">5%</button>
+            <button data-tip="10">10%</button>
+            <button data-tip="15">15%</button>
+            <button data-tip="25">25%</button>
+            <button data-tip="50">50%</button>  -->
+            <input
+              type="number"
+              class="custom-tip-input"
+              placeholder="Custom"
+              min="1" max="100"
+            />
+          </div>
+        </div>
 
-  Select Tip %
-  5%
-  10%
-  15%
-  25%
-  50%
-  Custom
+        <div>
+          <div class="input-field" id="people-validation">
+            <div class="input-labels">
+              <label for="people-count-input">Number of People</label>
+              <label id="people-error-message">Can't be zero</label>
+            </div>
+            <span><img src="./images/icon-person.svg" alt="" /></span>
+            <input type="number" placeholder="0" id="people-count-input" min="1"/>
+          </div>
+        </div>
+      </div>
 
-  Number of People
+      <div class="calculator-result-section">
+        <div class="calculation-results">
+          <div class="result-row">
+            <div>
+              <div class="result-label">Tip amount</div>
+              <div class="result-per-person">/ person</div>
+            </div>
+            <div class="result-value" id="tip-per-person">$0.00</div>
+          </div>
 
-  Tip Amount
-  / person
+          <div class="result-row">
+            <div>
+              <div class="result-label">Total amount</div>
+              <div class="result-per-person">/ person</div>
+            </div>
+            <div class="result-value" id="total-per-person">$0.00</div>
+          </div>
+        </div>
 
-  Total
-  / person
-
-  Reset
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+        <div><button class="reset-button" id="reset-button">RESET</button></div>
+      </div>
+    </div>
+  </body>
 </html>
